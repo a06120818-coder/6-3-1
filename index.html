@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>六年級社會 6-3「戰後經濟發展、轉型與生活」互動探索站</title>
+  <style>
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --primary: #4F46E5;
+  --primary-dark: #3730A3;
+  --teal: #0D9488;
+  --teal-bg: #CCFBF1;
+  --amber: #D97706;
+  --amber-bg: #FEF3C7;
+  --rose: #E11D48;
+  --rose-bg: #FFE4E6;
+  --text: #0F172A;
+  --muted: #475569;
+  --border: #E2E8F0;
+  --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+}
+header {
+  background: linear-gradient(135deg, #1E1B4B 0%, #0F766E 100%);
+  color: #fff;
+  padding: 16px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
+}
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.badge {
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.35);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #fff;
+  text-decoration: none;
+}
+.brand h1 { margin: 0; font-size: 1.3rem; font-weight: 800; }
+.controls { display: flex; align-items: center; gap: 10px; }
+.ctrl-btn {
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.ctrl-btn.active { background: #fff; color: #1E1B4B; }
+.xp-pill {
+  background: #FEF3C7;
+  color: #92400E;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+.nav-tabs {
+  max-width: 1100px;
+  margin: 20px auto 0;
+  padding: 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tab-btn {
+  flex: 1 1 200px;
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+.tab-btn.active {
+  background: var(--primary);
+  border-color: var(--primary-dark);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+}
+
+main { max-width: 1100px; margin: 20px auto 60px; padding: 0 16px; }
+.panel { display: none; animation: fadeIn 0.25s ease; }
+.panel.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.card.done { border-top-color: var(--teal); background: #F0FDFA; }
+.tag {
+  display: inline-block;
+  background: #EEF2FF;
+  color: var(--primary-dark);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 9px 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-teal { background: var(--teal); color: #fff; }
+.btn-amber { background: var(--amber); color: #fff; }
+.btn-outline { background: #fff; border: 1.5px solid #CBD5E1; color: var(--text); }
+.btn-sm { padding: 6px 12px; font-size: 0.88rem; }
+
+/* Interactive Timeline */
+.timeline-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.tl-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #CBD5E1;
+  background: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.tl-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.tl-pill.visited { border-color: var(--teal); }
+.tl-detail {
+  background: linear-gradient(135deg, #EEF2FF, #F0FDFA);
+  border: 1.5px solid #C7D2FE;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+/* Classifier & Matching */
+.classify-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  background: #F8FAFC;
+}
+.opt-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 13px 16px;
+  margin: 8px 0;
+  border-radius: 12px;
+  border: 1.5px solid #CBD5E1;
+  background: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.opt-btn:hover { border-color: var(--primary); background: #EEF2FF; }
+.opt-btn.correct { background: var(--teal-bg); border-color: var(--teal); color: #115E59; }
+.opt-btn.wrong { background: var(--rose-bg); border-color: var(--rose); color: #9F1239; }
+
+.fb-box {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.fb-ok { background: var(--teal-bg); border: 1.5px solid var(--teal); color: #115E59; }
+.fb-no { background: var(--rose-bg); border: 1.5px solid var(--rose); color: #9F1239; }
+
+.match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 680px) { .match-grid { grid-template-columns: 1fr; } }
+.match-col { display: flex; flex-direction: column; gap: 8px; }
+.match-btn {
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #CBD5E1;
+  background: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.match-btn.selected { border-color: var(--primary); background: #EEF2FF; }
+.match-btn.matched { border-color: var(--teal); background: var(--teal-bg); color: #115E59; cursor: default; }
+
+.dilemma-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+@media (max-width: 640px) { .dilemma-grid { grid-template-columns: 1fr; } }
+.pro-box { background: #ECFDF5; border: 1px solid #6EE7B7; border-radius: 12px; padding: 14px; }
+.con-box { background: #FFF1F2; border: 1px solid #FDA4AF; border-radius: 12px; padding: 14px; }
+
+.quiz-progress { height: 10px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+.quiz-bar { height: 100%; background: linear-gradient(90deg, #4F46E5, #0D9488); transition: width 0.3s; }
+#confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+.meter-row { margin-bottom: 10px; }
+.meter-bg { height: 14px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+.meter-fill { height: 100%; transition: width 0.4s ease; }
+.city-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 460px; margin: 14px auto; }
+.city-tile {
+  aspect-ratio: 1;
+  background: #F1F5F9;
+  border: 2px dashed #CBD5E1;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.city-tile:hover { border-color: var(--teal); background: #F0FDFA; }
+.city-tile.home { background: #FEF3C7; border: 2px solid #F59E0B; cursor: default; }
+.city-tile.built { background: #CCFBF1; border: 2px solid #0D9488; }
+.order-item {
+  display: flex; align-items: center; justify-content: space-between;
+  background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 12px;
+  padding: 10px 14px; margin-bottom: 8px; font-weight: 700;
+}
+</style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <a href="../index.html" class="badge">6-3 單元</a>
+        <h1>戰後經濟發展、轉型與生活</h1>
+      </div>
+      <div class="controls">
+        <button id="btn-sfx" class="ctrl-btn active" onclick="toggleSound()">🔔 音效</button>
+        <div class="xp-pill">⚡ <span id="xp-count">0</span> XP</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab(0)">⏳ 臺灣經濟時光機</button>
+    <button class="tab-btn" onclick="switchTab(1)">📊 數據與品牌實驗室</button>
+    <button class="tab-btn" onclick="switchTab(2)">⚖️ 發展的兩難思辨</button>
+    <button class="tab-btn" onclick="switchTab(3)">🏆 經濟轉型挑戰賽</button>
+  </nav>
+
+  <main>
+    <section class="panel active" id="panel-0">
+      <div class="box">
+        <h2 style="margin-top:0;">⏳ 點擊年代，探索臺灣如何從農業社會邁向科技島！</h2>
+        <div class="timeline-nav"><button class="tl-pill active" onclick="showTL(0, this)">民國34年</button><button class="tl-pill " onclick="showTL(1, this)">民國38–42年</button><button class="tl-pill " onclick="showTL(2, this)">民國40年代</button><button class="tl-pill " onclick="showTL(3, this)">民國55年</button><button class="tl-pill " onclick="showTL(4, this)">民國60年代</button><button class="tl-pill " onclick="showTL(5, this)">民國69年</button><button class="tl-pill " onclick="showTL(6, this)">民國76年</button><button class="tl-pill " onclick="showTL(7, this)">民國95年</button><button class="tl-pill " onclick="showTL(8, this)">近年發展</button></div>
+        <div class="tl-detail" id="tl-detail"></div>
+      </div>
+
+      <div class="box" style="border-top:4px solid var(--teal);">
+        <h2 style="margin-top:0;">🎮 時代決策模擬器：如果你是當時的經濟部長</h2>
+        <p style="color:var(--muted);">針對不同時期的難題做出決策，觀察「人民生活」、「經濟成長」、「環境永續」三項指標的變化！</p>
+        <div class="meter-row">
+          <div style="display:flex;justify-content:space-between;font-weight:700;"><span>😊 人民生活指數</span><span id="m-life-v">40%</span></div>
+          <div class="meter-bg"><div id="m-life" class="meter-fill" style="width:40%;background:#10B981;"></div></div>
+        </div>
+        <div class="meter-row">
+          <div style="display:flex;justify-content:space-between;font-weight:700;"><span>📈 經濟成長指數</span><span id="m-econ-v">35%</span></div>
+          <div class="meter-bg"><div id="m-econ" class="meter-fill" style="width:35%;background:#4F46E5;"></div></div>
+        </div>
+        <div class="meter-row">
+          <div style="display:flex;justify-content:space-between;font-weight:700;"><span>🌿 環境永續指數</span><span id="m-env-v">70%</span></div>
+          <div class="meter-bg"><div id="m-env" class="meter-fill" style="width:70%;background:#0D9488;"></div></div>
+        </div>
+        <div id="sim-stage" style="margin-top:16px;padding:16px;background:#F8FAFC;border-radius:14px;border:1px solid #E2E8F0;"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-1">
+      <div class="box">
+        <h2 style="margin-top:0;">📈 加工出口區男女員工人數統計圖（民國56–64年）</h2>
+        <p style="color:var(--muted);">觀察圖表：藍色為男性、粉紅色為女性。從民國58年起，女性員工人數大幅超越男性，成為加工產業的主力！</p>
+        <div style="overflow-x:auto;">
+          <svg viewBox="0 0 600 250" style="max-width:640px;width:100%;height:auto;background:#F8FAFC;border-radius:12px;border:1px solid #E2E8F0;">
+            <line x1="45" y1="210" x2="570" y2="210" stroke="#94A3B8" stroke-width="2"/>
+            
+        <rect x="60" y="196" width="32" height="14" fill="#3B82F6" rx="4">
+          <title>民國56年 男性: 4,693人</title>
+        </rect>
+        <text x="76" y="190" text-anchor="middle" font-size="11" fill="#1E40AF" font-weight="700">4,693</text>
+        <rect x="96" y="207" width="32" height="3" fill="#EC4899" rx="4">
+          <title>民國56年 女性: 932人</title>
+        </rect>
+        <text x="112" y="201" text-anchor="middle" font-size="11" fill="#9D174D" font-weight="700">932</text>
+        <text x="94" y="230" text-anchor="middle" font-size="13" fill="#334155" font-weight="700">民國56年</text>
+        
+        <rect x="165" y="194" width="32" height="16" fill="#3B82F6" rx="4">
+          <title>民國58年 男性: 5,185人</title>
+        </rect>
+        <text x="181" y="188" text-anchor="middle" font-size="11" fill="#1E40AF" font-weight="700">5,185</text>
+        <rect x="201" y="142" width="32" height="68" fill="#EC4899" rx="4">
+          <title>民國58年 女性: 22,696人</title>
+        </rect>
+        <text x="217" y="136" text-anchor="middle" font-size="11" fill="#9D174D" font-weight="700">22,696</text>
+        <text x="199" y="230" text-anchor="middle" font-size="13" fill="#334155" font-weight="700">民國58年</text>
+        
+        <rect x="270" y="182" width="32" height="28" fill="#3B82F6" rx="4">
+          <title>民國60年 男性: 9,367人</title>
+        </rect>
+        <text x="286" y="176" text-anchor="middle" font-size="11" fill="#1E40AF" font-weight="700">9,367</text>
+        <rect x="306" y="97" width="32" height="113" fill="#EC4899" rx="4">
+          <title>民國60年 女性: 37,811人</title>
+        </rect>
+        <text x="322" y="91" text-anchor="middle" font-size="11" fill="#9D174D" font-weight="700">37,811</text>
+        <text x="304" y="230" text-anchor="middle" font-size="13" fill="#334155" font-weight="700">民國60年</text>
+        
+        <rect x="375" y="158" width="32" height="52" fill="#3B82F6" rx="4">
+          <title>民國62年 男性: 17,460人</title>
+        </rect>
+        <text x="391" y="152" text-anchor="middle" font-size="11" fill="#1E40AF" font-weight="700">17,460</text>
+        <rect x="411" y="36" width="32" height="174" fill="#EC4899" rx="4">
+          <title>民國62年 女性: 58,097人</title>
+        </rect>
+        <text x="427" y="30" text-anchor="middle" font-size="11" fill="#9D174D" font-weight="700">58,097</text>
+        <text x="409" y="230" text-anchor="middle" font-size="13" fill="#334155" font-weight="700">民國62年</text>
+        
+        <rect x="480" y="169" width="32" height="41" fill="#3B82F6" rx="4">
+          <title>民國64年 男性: 13,799人</title>
+        </rect>
+        <text x="496" y="163" text-anchor="middle" font-size="11" fill="#1E40AF" font-weight="700">13,799</text>
+        <rect x="516" y="53" width="32" height="157" fill="#EC4899" rx="4">
+          <title>民國64年 女性: 52,316人</title>
+        </rect>
+        <text x="532" y="47" text-anchor="middle" font-size="11" fill="#9D174D" font-weight="700">52,316</text>
+        <text x="514" y="230" text-anchor="middle" font-size="13" fill="#334155" font-weight="700">民國64年</text>
+        
+          </svg>
+        </div>
+      </div>
+      <div class="box">
+        <h2 style="margin-top:0;">🏭 分類挑戰：專業代工 vs 自有品牌</h2>
+        <p style="color:var(--muted);">判斷下列臺灣企業或案例屬於「專業代工」還是「建立自有品牌」：</p>
+        
+        <div class="classify-item">
+          <div style="font-weight:700;flex:1 1 260px;">1. 台積電 (TSMC) 為國際大廠生產晶片</div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="checkCls(0, 'oem', this)">🏭 專業代工</button>
+            <button class="btn btn-outline btn-sm" onclick="checkCls(0, 'obm', this)">🏷️ 自有品牌</button>
+          </div>
+          <div id="cls-fb-0" style="width:100%;"></div>
+        </div>
+        <div class="classify-item">
+          <div style="font-weight:700;flex:1 1 260px;">2. 臺灣鞋廠幫 Nike、adidas 生產運動鞋</div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="checkCls(1, 'oem', this)">🏭 專業代工</button>
+            <button class="btn btn-outline btn-sm" onclick="checkCls(1, 'obm', this)">🏷️ 自有品牌</button>
+          </div>
+          <div id="cls-fb-1" style="width:100%;"></div>
+        </div>
+        <div class="classify-item">
+          <div style="font-weight:700;flex:1 1 260px;">3. 捷安特 (GIANT) 與美利達 (MERIDA) 自行車</div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="checkCls(2, 'oem', this)">🏭 專業代工</button>
+            <button class="btn btn-outline btn-sm" onclick="checkCls(2, 'obm', this)">🏷️ 自有品牌</button>
+          </div>
+          <div id="cls-fb-2" style="width:100%;"></div>
+        </div>
+        <div class="classify-item">
+          <div style="font-weight:700;flex:1 1 260px;">4. 華碩 (ASUS) 與宏碁 (Acer) 筆記型電腦</div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="checkCls(3, 'oem', this)">🏭 專業代工</button>
+            <button class="btn btn-outline btn-sm" onclick="checkCls(3, 'obm', this)">🏷️ 自有品牌</button>
+          </div>
+          <div id="cls-fb-3" style="width:100%;"></div>
+        </div>
+        <div class="classify-item">
+          <div style="font-weight:700;flex:1 1 260px;">5. 微星 (MSI) 與技嘉 (GIGABYTE / AORUS)</div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="checkCls(4, 'oem', this)">🏭 專業代工</button>
+            <button class="btn btn-outline btn-sm" onclick="checkCls(4, 'obm', this)">🏷️ 自有品牌</button>
+          </div>
+          <div id="cls-fb-4" style="width:100%;"></div>
+        </div>
+        <div class="classify-item">
+          <div style="font-weight:700;flex:1 1 260px;">6. 液晶電視面板依國外品牌訂單組裝製造</div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="checkCls(5, 'oem', this)">🏭 專業代工</button>
+            <button class="btn btn-outline btn-sm" onclick="checkCls(5, 'obm', this)">🏷️ 自有品牌</button>
+          </div>
+          <div id="cls-fb-5" style="width:100%;"></div>
+        </div>
+      </div>
+      <div class="box">
+        <h2 style="margin-top:0;">⏱️ 歷史事件先後排序挑戰</h2>
+        <p style="color:var(--muted);">請用上下箭頭，將下列 6 項臺灣經濟重要里程碑由「最早」排到「最晚」：</p>
+        <div id="era-order"></div>
+        <div style="display:flex;gap:10px;margin-top:10px;">
+          <button class="btn btn-teal" onclick="checkEraOrder()">✅ 檢查順序</button>
+          <button class="btn btn-outline" onclick="initEraOrder()">🔄 重新洗牌</button>
+        </div>
+        <div id="era-fb"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-2">
+      
+        <div class="box">
+          <h3 style="margin-top:0;color:#1E1B4B;">⚖️ 雪山隧道：宜蘭的美麗與哀愁</h3>
+          <div class="dilemma-grid">
+            <div class="pro-box"><strong style="color:#065F46;">✅ 正面效益 / 發展機會</strong><p style="margin:6px 0 0;">大幅縮短臺北與宜蘭距離，方便返鄉與旅遊，觀光業迅速成長並創造就業機會。</p></div>
+            <div class="con-box"><strong style="color:#9F1239;">⚠️ 挑戰 / 負面衝擊</strong><p style="margin:6px 0 0;">農地過度開發、物價上漲、假日國道5號嚴重塞車，以及風景區垃圾汙染問題。</p></div>
+          </div>
+        </div>
+        <div class="box">
+          <h3 style="margin-top:0;color:#1E1B4B;">⚖️ 苗栗後龍灣寶社區：農地 vs 科技園區</h3>
+          <div class="dilemma-grid">
+            <div class="pro-box"><strong style="color:#065F46;">✅ 正面效益 / 發展機會</strong><p style="margin:6px 0 0;">設立科學園區可望帶動地方產業升級與周邊商業發展。</p></div>
+            <div class="con-box"><strong style="color:#9F1239;">⚠️ 挑戰 / 負面衝擊</strong><p style="margin:6px 0 0;">徵收良田將破壞農業生產與自然環境。洪箱與張木村夫婦帶領農民團結抗爭三年，民國100年內政部駁回開發案，守住家園！</p></div>
+          </div>
+        </div>
+        <div class="box">
+          <h3 style="margin-top:0;color:#1E1B4B;">⚖️ 智慧科技：智慧醫療與智慧家庭</h3>
+          <div class="dilemma-grid">
+            <div class="pro-box"><strong style="color:#065F46;">✅ 正面效益 / 發展機會</strong><p style="margin:6px 0 0;">語音/手機遠端控家電、AI 輔助醫療加速診斷並降低人為錯誤風險。</p></div>
+            <div class="con-box"><strong style="color:#9F1239;">⚠️ 挑戰 / 負面衝擊</strong><p style="margin:6px 0 0;">過度依賴科技與網路連線，可能面臨個人資料外洩、駭客窺探隱私的風險。</p></div>
+          </div>
+        </div>
+    </section>
+
+    <section class="panel" id="panel-3">
+      <div class="box" id="quiz-box"></div>
+    </section>
+  </main>
+
+  <script>
+    
+let soundOn = true;
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let ctx = null;
+function playTone(freq, dur, type='sine', delay=0) {
+  if (!soundOn) return;
+  try {
+    if (!ctx) ctx = new AudioCtx();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+    g.gain.setValueAtTime(0.1, ctx.currentTime + delay);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(ctx.currentTime + delay);
+    o.stop(ctx.currentTime + delay + dur);
+  } catch(e) {}
+}
+function sfxOk() { playTone(523.25, 0.1); playTone(659.25, 0.14, 'sine', 0.08); }
+function sfxNo() { playTone(260, 0.15, 'triangle'); }
+function sfxClick() { playTone(440, 0.05); }
+
+function toggleSound() {
+  soundOn = !soundOn;
+  document.getElementById('btn-sfx').classList.toggle('active', soundOn);
+}
+function fireConfetti() {
+  const c = document.getElementById('confetti-canvas');
+  if (!c) return;
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const x = c.getContext('2d');
+  const cols = ['#4F46E5','#0D9488','#F59E0B','#E11D48','#38BDF8'];
+  const parts = Array.from({length: 65}, () => ({
+    x: Math.random()*c.width, y: -10 - Math.random()*100,
+    vx: (Math.random()-0.5)*6, vy: 3 + Math.random()*5, r: 6,
+    col: cols[Math.floor(Math.random()*cols.length)]
+  }));
+  let f = 0;
+  function tick() {
+    x.clearRect(0,0,c.width,c.height);
+    parts.forEach(p => { p.x+=p.vx; p.y+=p.vy; p.vy+=0.12; x.fillStyle=p.col; x.fillRect(p.x,p.y,p.r,p.r*0.7); });
+    if (++f < 100) requestAnimationFrame(tick); else x.clearRect(0,0,c.width,c.height);
+  }
+  tick();
+}
+
+let xp = 0;
+const xpKeys = new Set();
+function addXP(key, pts=10) {
+  if (key && xpKeys.has(key)) return;
+  if (key) xpKeys.add(key);
+  xp += pts;
+  document.getElementById('xp-count').textContent = xp;
+}
+
+function switchTab(idx) {
+  sfxClick();
+  document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  document.querySelectorAll('.panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+}
+
+
+    const TL = [{"y": "民國34年", "t": "戰後經濟困頓", "d": "日本戰敗後，中華民國接收臺灣、澎湖。初期因施政不當與作戰失利，臺灣經濟困頓、物價高漲、民眾生活困苦。"}, {"y": "民國38–42年", "t": "土地改革三部曲", "d": "為改善農民向地主承租土地的沉重負擔，政府依序推動「三七五減租」（最高繳375/1000收成）→「公地放領」（分期購買公有地）→「耕者有其田」（徵收地主土地轉賣農民）。部分地主則將補償金投入工商業，帶動經濟轉型。"}, {"y": "民國40年代", "t": "美援與民生工業", "d": "美國提供棉花、麵粉、奶粉等物資（甚至出現麵粉袋製成的褲子），並資助天輪發電廠、石門水庫等建設。政府同時發展紡織、塑膠、食品加工（如鳳梨罐頭外銷）等民生工業。"}, {"y": "民國55年", "t": "高雄加工出口區", "d": "設立臺灣第一座加工出口區（今高雄前鎮科技產業園區），吸引國內外廠商生產成衣、家電（如電鍋）外銷，創造大量就業機會，女性勞動力大幅投入工廠，「女力」撐起加工產業一片天。"}, {"y": "民國60年代", "t": "能源危機與十大建設", "d": "西亞戰爭引發全球能源危機，政府推動「十大建設」（6項交通建設如中山高、鐵路電氣化、北迴鐵路、中正國際機場、臺中港、蘇澳港；3項重工業如中鋼、中船、石化；以及核一廠），穩定能源並促進經濟起飛。"}, {"y": "民國69年", "t": "新竹科學園區成立", "d": "政府選在鄰近大學與工研院、交通便利的新竹設立第一座科學園區，引進電子與資訊產業，臺灣開始從勞力密集轉型為高科技研發。"}, {"y": "民國76年", "t": "台積電(TSMC)與晶圓代工", "d": "在李國鼎推動與張忠謀創辦下，台灣積體電路公司成立，開創全球領先的「晶圓專業代工」模式，成為臺灣的「護國神山」。"}, {"y": "民國95年", "t": "雪山隧道完工通車", "d": "國道5號雪山隧道歷時15年開挖通車，大幅縮短臺北到宜蘭的交通時間，帶動宜蘭觀光與就業，但也帶來假日塞車與農地開發課題。"}, {"y": "近年發展", "t": "MIT 自有品牌與科技島", "d": "除了專業代工，臺灣企業積極建立自有品牌（如捷安特、美利達、華碩、宏碁、微星、技嘉），並增設中科、南科，發展智慧醫療與智慧家庭，讓 MIT 成為世界信任的標誌。"}];
+    function showTL(idx, btn) {
+      sfxClick();
+      document.querySelectorAll('.tl-pill').forEach(b => b.classList.remove('active'));
+      if (btn) { btn.classList.add('active'); btn.classList.add('visited'); }
+      const item = TL[idx];
+      document.getElementById('tl-detail').innerHTML = `
+        <span class="tag">${item.y}</span>
+        <h3 style="margin:8px 0;font-size:1.35rem;color:#1E1B4B;">${item.t}</h3>
+        <p style="margin:0;font-size:1.05rem;">${item.d}</p>
+      `;
+      addXP('tl-' + idx, 10);
+    }
+    showTL(0, document.querySelector('.tl-pill'));
+
+    // Economic Policy Simulator
+    const SIM_CASES = [
+      {
+        q: "【民國40年代】農民大多向地主租地，收成一半以上要繳租，生活困苦。你會怎麼做？",
+        opts: [
+          { t: "推動三七五減租、公地放領與耕者有其田", dl: 25, de: 15, dv: 0, msg: "✅ 農民擁有土地後更努力耕作，生活大幅改善；部分地主轉投資工商業！" },
+          { t: "維持現狀，不改變土地制度", dl: -10, de: -5, dv: 0, msg: "⚠️ 農民依然缺乏耕作誘因，農業產量與生活難以提升。" }
+        ]
+      },
+      {
+        q: "【民國60年代】全球發生能源危機，加上勞工薪資逐漸上漲，你會怎麼規劃產業？",
+        opts: [
+          { t: "推動十大建設並於民國69年設立新竹科學園區", dl: 15, de: 30, dv: -10, msg: "✅ 交通與能源穩定，臺灣成功轉型高科技研發，但也須留意水電與環境衝擊。" },
+          { t: "只繼續做低成本手工代工，不投資基礎建設", dl: 0, de: -15, dv: 5, msg: "⚠️ 面對他國低價競爭，臺灣工廠將失去競爭優勢。" }
+        ]
+      },
+      {
+        q: "【近年發展】科技園區擴張帶來水電需求與農地徵收爭議（如灣寶社區），你會怎麼平衡？",
+        opts: [
+          { t: "建立自有品牌提升價值，並與居民溝通守護良田與生態", dl: 20, de: 20, dv: 20, msg: "🌟 太棒了！兼顧經濟轉型、居民權益與環境永續才是長久之道！" },
+          { t: "強制徵收所有農地改建工廠", dl: -15, de: 10, dv: -25, msg: "⚠️ 忽略居民與農地保護會引發強烈抗爭與糧食、生態危機。" }
+        ]
+      }
+    ];
+    let simIdx = 0, mLife = 40, mEcon = 35, mEnv = 70;
+    function renderSim() {
+      const st = document.getElementById('sim-stage');
+      if (simIdx >= SIM_CASES.length) {
+        fireConfetti();
+        st.innerHTML = `<h3 style="margin:0 0 8px;">🎉 完成時代決策模擬！</h3><p style="margin:0 0 12px;">最終指標：人民生活 ${mLife}%・經濟成長 ${mEcon}%・環境永續 ${mEnv}%</p><button class="btn btn-primary btn-sm" onclick="simIdx=0;mLife=40;mEcon=35;mEnv=70;updateMeters();renderSim()">🔄 重新模擬</button>`;
+        return;
+      }
+      const cur = SIM_CASES[simIdx];
+      st.innerHTML = `<p style="font-weight:800;margin:0 0 10px;">${cur.q}</p>` +
+        cur.opts.map((o, i) => `<button class="opt-btn" onclick="chooseSim(${i})">${o.t}</button>`).join('') +
+        `<div id="sim-fb"></div>`;
+    }
+    function updateMeters() {
+      const clamp = v => Math.max(0, Math.min(100, v));
+      mLife = clamp(mLife); mEcon = clamp(mEcon); mEnv = clamp(mEnv);
+      document.getElementById('m-life').style.width = mLife + '%'; document.getElementById('m-life-v').textContent = mLife + '%';
+      document.getElementById('m-econ').style.width = mEcon + '%'; document.getElementById('m-econ-v').textContent = mEcon + '%';
+      document.getElementById('m-env').style.width = mEnv + '%'; document.getElementById('m-env-v').textContent = mEnv + '%';
+    }
+    function chooseSim(i) {
+      const o = SIM_CASES[simIdx].opts[i];
+      mLife += o.dl; mEcon += o.de; mEnv += o.dv;
+      updateMeters();
+      sfxOk(); addXP('sim-' + simIdx, 15);
+      document.getElementById('sim-fb').innerHTML = `<div class="fb-box fb-ok">${o.msg} <button class="btn btn-primary btn-sm" style="margin-left:8px;" onclick="simIdx++;renderSim()">下一階段 ➡</button></div>`;
+    }
+    renderSim();
+
+    // Era Ordering Challenge
+    const ERA_ANS = [
+      "美援資助大甲溪天輪發電廠（民國40年代）",
+      "高雄加工出口區設立（民國55年）",
+      "推動十大建設（民國60年代）",
+      "新竹科學園區設立（民國69年）",
+      "台積電成立（民國76年）",
+      "國道5號雪山隧道通車（民國95年）"
+    ];
+    let eraState = [];
+    function initEraOrder() {
+      eraState = [...ERA_ANS].sort(() => Math.random() - 0.5);
+      document.getElementById('era-fb').innerHTML = '';
+      renderEraOrder();
+    }
+    function renderEraOrder() {
+      document.getElementById('era-order').innerHTML = eraState.map((t, i) => `
+        <div class="order-item">
+          <span>${i+1}. ${t}</span>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-outline btn-sm" onclick="moveEra(${i},-1)" ${i===0?'disabled':''}>⬆️</button>
+            <button class="btn btn-outline btn-sm" onclick="moveEra(${i},1)" ${i===eraState.length-1?'disabled':''}>⬇️</button>
+          </div>
+        </div>`).join('');
+    }
+    function moveEra(i, d) {
+      sfxClick();
+      const j = i + d;
+      if (j < 0 || j >= eraState.length) return;
+      [eraState[i], eraState[j]] = [eraState[j], eraState[i]];
+      renderEraOrder();
+    }
+    function checkEraOrder() {
+      const ok = eraState.every((t, i) => t === ERA_ANS[i]);
+      if (ok) { sfxOk(); fireConfetti(); addXP('era-order', 25); document.getElementById('era-fb').innerHTML = '<div class="fb-box fb-ok">🎉 完全正確！你已掌握臺灣經濟發展的關鍵年代！(+25 XP)</div>'; }
+      else { sfxNo(); document.getElementById('era-fb').innerHTML = '<div class="fb-box fb-no">💡 順序還有一點不對喔，提示：美援→加工出口區→十大建設→竹科→台積電→雪隧。</div>'; }
+    }
+    initEraOrder();
+
+    const CLS_META = [{"ans": "oem", "exp": "晶圓專業代工模式，是全球市占第一的代工龍頭。"}, {"ans": "oem", "exp": "依客戶訂單生產，再由客戶品牌銷售，屬於代工。"}, {"ans": "obm", "exp": "從早年代工成功轉型，建立享譽國際的自有品牌！"}, {"ans": "obm", "exp": "臺灣知名的電腦自有品牌，在全球市場享有良好聲譽。"}, {"ans": "obm", "exp": "早期生產電腦零件，近年建立電競自有品牌行銷全球。"}, {"ans": "oem", "exp": "臺灣組裝與面板製造品質穩定，許多國際品牌委託臺灣代工。"}];
+    function checkCls(ci, choice, btn) {
+      const { ans, exp } = CLS_META[ci];
+      const ok = (choice === ans);
+      const fb = document.getElementById('cls-fb-' + ci);
+      fb.innerHTML = `<div class="fb-box ${ok ? 'fb-ok' : 'fb-no'}">${ok ? '✅ 正確！' : '💡 再想想：'}${exp}</div>`;
+      if (ok) { sfxOk(); addXP('cls-' + ci, 15); } else { sfxNo(); }
+    }
+
+    const QUIZ = [{"q": "民國四十年代政府推動的土地改革，正確的實施先後順序為何？", "opts": ["三七五減租 → 公地放領 → 耕者有其田", "耕者有其田 → 三七五減租 → 公地放領", "公地放領 → 耕者有其田 → 三七五減租"], "ans": 0, "exp": "先「三七五減租」減輕負擔，再「公地放領」賣公有地，最後「耕者有其田」徵收地主土地轉賣農民。"}, {"q": "下列哪一項基礎建設是第一座獲得「美援」資助的工程？", "opts": ["大甲溪天輪發電廠", "雪山隧道", "新竹科學園區"], "ans": 0, "exp": "天輪發電廠是第一座獲得美援資助的工程，石門水庫也運用了美援資金建造。"}, {"q": "民國五十、六十年代，政府設立加工出口區（如高雄加工出口區），對當時社會帶來什麼重要轉變？", "opts": ["大量女性投入工廠工作，成為工業重要勞動力", "所有工廠都改為無人化生產", "農村人口大幅增加"], "ans": 0, "exp": "課本統計圖顯示女性員工人數遠超過男性，女工手藝精巧，撐起當時加工產業的一片天。"}, {"q": "民國六十年代初期，政府為因應「能源危機」與全球不景氣，推動了哪一項重大政策？", "opts": ["十大建設", "南進政策", "地方創生"], "ans": 0, "exp": "十大建設包含六項交通建設、三項重工業（煉鋼、造船、石化）及核一廠。"}, {"q": "為什麼政府選擇在「新竹」設立臺灣第一座科學園區（民國69年）？", "opts": ["鄰近大學與工研院，擁有人才與交通優勢", "因為新竹土地面積全臺最大", "因為新竹沒有任何農業"], "ans": 0, "exp": "新竹擁有培育高科技人才的大學（清大、交大）、工業技術研究院與交通便利等條件。"}, {"q": "下列哪一組企業皆屬於臺灣成功轉型建立「自有品牌」的代表？", "opts": ["捷安特、美利達、華碩、宏碁", "Nike、adidas、Apple", "中鋼、中船、台電"], "ans": 0, "exp": "捷安特、美利達（自行車）與華碩、宏碁、微星、技嘉（科技）都是臺灣知名的自有品牌。"}, {"q": "被稱為臺灣「護國神山」，開創全球領先晶圓專業代工模式的公司是哪一家？", "opts": ["台積電 (TSMC)", "中華電信", "台灣肥料公司"], "ans": 0, "exp": "台積電在李國鼎支持與張忠謀創辦下成立，成為全球最大的晶圓代工廠。"}, {"q": "關於「雪山隧道」通車對宜蘭的影響，下列敘述何者「錯誤」？", "opts": ["完全沒有帶來任何環境或交通問題", "縮短臺北到宜蘭的交通時間", "帶來觀光人潮與就業機會，但也造成假日塞車"], "ans": 0, "exp": "雪隧帶來觀光繁榮，但也引發假日塞車、農地開發、物價上漲與垃圾汙染等課題。"}, {"q": "苗栗縣後龍鎮「灣寶社區」的洪箱與張木村夫婦，帶領居民團結抗爭主要是為了什麼？", "opts": ["守護賴以維生的農地，反對不當徵收興建科技園區", "爭取興建高速公路", "要求拆除發電廠"], "ans": 0, "exp": "他們經過三年努力，於民國100年讓內政部駁回後龍科技園區開發案，展現公民行動力量。"}, {"q": "關於「電視機與節目演進」的小小探究，下列哪一項符合臺灣的發展歷史？", "opts": ["民國51年第一家電視臺開播，早期為黑白電視且非24小時播放", "民國34年臺灣就家家戶戶都有彩色液晶電視", "臺灣從未幫國外品牌代工過電視機"], "ans": 0, "exp": "民國51年開播與組裝黑白電視，民國58年開始生產彩色電視，早期中午會休息、深夜會停播。"}, {"q": "增設中部與南部科學園區時，除了帶來就業與產業創新，還需要注意哪些挑戰？", "opts": ["水電資源高度需求、農地減少與房價交通壓力", "完全沒有任何負面影響", "人才會全部離開臺灣"], "ans": 0, "exp": "科技產業對水電需求高，也會造成農地轉作廠房、居住費用提高與交通擁擠。"}, {"q": "面對智慧家庭與智慧醫療帶來的便利，政府與民眾應注意什麼風險？", "opts": ["個人資料外洩或遭駭客窺探隱私", "電費變成零元", "機器人會自己去上學"], "ans": 0, "exp": "享受智慧科技便利時，必須防範資安外洩與過度依賴科技的風險。"}];
+    let qIdx = 0, qScore = 0, qAnswered = false;
+    function renderQuiz() {
+      const box = document.getElementById('quiz-box');
+      if (qIdx >= QUIZ.length) {
+        const rank = qScore >= 10 ? '🌟 臺灣經濟小博士' : qScore >= 7 ? '👍 產業探索達人' : '💪 繼續加油';
+        box.innerHTML = `
+          <div style="text-align:center;padding:20px;">
+            <div style="font-size:3rem;">🏆</div>
+            <h2>測驗完成！稱號：${rank}</h2>
+            <p style="font-size:1.25rem;font-weight:800;">得分：${qScore} / ${QUIZ.length}</p>
+            <button class="btn btn-primary" onclick="qIdx=0;qScore=0;renderQuiz()">🔄 重新挑戰</button>
+          </div>`;
+        return;
+      }
+      const cur = QUIZ[qIdx];
+      qAnswered = false;
+      const pct = Math.round((qIdx / QUIZ.length) * 100);
+      box.innerHTML = `
+        <div class="quiz-progress"><div class="quiz-bar" style="width:${pct}%"></div></div>
+        <span class="tag">第 ${qIdx + 1} / ${QUIZ.length} 題</span>
+        <h3 style="margin:10px 0 14px;font-size:1.2rem;">${cur.q}</h3>
+        <div id="q-opts">${cur.opts.map((o, i) => `<button class="opt-btn" onclick="ansQuiz(${i}, this)">${o}</button>`).join('')}</div>
+        <div id="q-fb"></div>
+        <div id="q-next" style="margin-top:14px;display:none;">
+          <button class="btn btn-primary" onclick="qIdx++;renderQuiz()">下一題 ➡</button>
+        </div>`;
+    }
+    function ansQuiz(i, btn) {
+      if (qAnswered) return;
+      qAnswered = true;
+      const cur = QUIZ[qIdx];
+      const ok = (i === cur.ans);
+      const btns = document.querySelectorAll('#q-opts .opt-btn');
+      btns[cur.ans].classList.add('correct');
+      if (!ok) btn.classList.add('wrong');
+      if (ok) { qScore++; sfxOk(); addXP('q-' + qIdx, 15); } else { sfxNo(); }
+      document.getElementById('q-fb').innerHTML = `<div class="fb-box ${ok ? 'fb-ok' : 'fb-no'}">${ok ? '✅ ' : '💡 '}${cur.exp}</div>`;
+      document.getElementById('q-next').style.display = 'block';
+    }
+    renderQuiz();
+  </script>
+</body>
+</html>
